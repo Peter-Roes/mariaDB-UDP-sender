@@ -1,0 +1,4 @@
+
+DROP FUNCTION IF EXISTS send_udp;
+
+CREATE FUNCTION send_udp RETURNS INT SONAME 'send_udp_udf.so';

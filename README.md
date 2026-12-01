@@ -1,26 +1,28 @@
 
 # MariaDB UDF Example
 
-This repository contains an example of a C User-Defined Function (UDF) for MariaDB. The UDF takes a string as input and returns a string as output.
+This repository contains an example of a C User-Defined Function (UDF)
+for MariaDB. The UDF takes a string as input and sends it to a UDP port,
+returning the number of characters send or a (negative) error code.
 
 ## Description
 
-- `string_udf.c`: The C source file for the UDF.
+- `send_udp_udf.c`: The C source file for the UDF.
 - `Makefile`: The makefile to compile the UDF into a shared library.
-- `string_udf.sql`: The SQL script to create the UDF in MariaDB.
-- `Dockerfile`: The Dockerfile to build an image with MariaDB and compile the UDF.
+- `send_udp_udf.sql`: The SQL script to create the UDF in MariaDB.
 
 ## Instructions to Compile and Use the UDF
 
 ### Prerequisites
 
 - MariaDB installed and running.
+- libmariadb-dev installed.
 - GCC compiler and Make utility installed.
 
 ### Step 1: Compile the UDF
 
 1. **Create the Shared Library:**
-   Place `string_udf.c`, `Makefile`, and `string_udf.sql` in the same directory. Run the following command to compile the UDF:
+   Place `send_udp_udf.c`, `Makefile`, and `send_udp_udf.sql` in the same directory. Run the following command to compile the UDF:
    ```sh
    make
    sudo make install
@@ -34,17 +36,24 @@ This repository contains an example of a C User-Defined Function (UDF) for Maria
 2. **Create the UDF:**
    Execute the following SQL command to create the UDF:
    ```sql
-   CREATE FUNCTION string_udf RETURNS STRING SONAME 'string_udf.so';
+   CREATE FUNCTION send_udp_udf RETURNS INT SONAME 'send_udp_udf.so';
    ```
 
 ### Step 3: Test the UDF
 
 1. **Test the UDF:**
+   In a termal start an udp listener, e.g.
+      nc -ulp 9876 
    Verify that your UDF is working by calling the function in SQL. Run:
    ```sql
-   SELECT string_udf('Hello, World!');
+   SELECT send_udp_udf('Hello, World!\r\n');
    ```
-   This should return `Hello, World!` if the UDF is functioning correctly.
+   This should return 15 if the UDF is functioning correctly. The termal
+   should show:
+      Hello, world!
+   
+   Note that every nc invocation will only receive one connection, and
+   therefore one message.
 
 ## License
 

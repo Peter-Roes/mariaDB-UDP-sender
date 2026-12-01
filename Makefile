@@ -1,14 +1,14 @@
 
 LIBDIR=/usr/lib/mysql/plugin
 
-string_udf.so: string_udf.o
-	gcc -shared -o string_udf.so string_udf.o
+send_udp_udf.so: send_udp_udf.o
+	gcc -shared -o send_udp_udf.so send_udp_udf.o
 
-string_udf.o: string_udf.c
-	gcc -fPIC -I/usr/include/mysql -c string_udf.c
+send_udp_udf.o: send_udp_udf.c
+	gcc -fPIC -I/usr/include/mysql -c send_udp_udf.c
 
-install: string_udf.so
-	cp string_udf.so $(LIBDIR)
+install: send_udp_udf.so
+	cp send_udp_udf.so $(LIBDIR)
 
 clean:
-	rm -f string_udf.o string_udf.so
+	rm -f send_udp_udf.o send_udp_udf.so
