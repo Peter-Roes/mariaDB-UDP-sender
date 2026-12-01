@@ -62,10 +62,10 @@ returning the number of characters send or a (negative) error code.
 1. **Create a table:**
    ```sql
    CREATE TABLE `colors` (
-  `color_id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(20) NOT NULL,
-  PRIMARY KEY (`color_id`),
-) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+      `color_id` int(11) NOT NULL AUTO_INCREMENT,
+      `name` varchar(20) NOT NULL,
+      PRIMARY KEY (`color_id`),
+   ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
    ```
 2. **Create a trigger:**
    ```sql
@@ -79,7 +79,7 @@ returning the number of characters send or a (negative) error code.
    ```
 3. **Start the UDP listener:**
    ```sh
-      ./udp_listener 9876 
+   ./udp_listener 9876 
    ```
 4. **Fire the trigger:**
    ```sql
