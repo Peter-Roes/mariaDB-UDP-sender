@@ -1,7 +1,7 @@
 
-# MariaDB UDF Example
+# MariaDB UDP Sender
 
-This repository contains an example of a C User-Defined Function (UDF)
+This repository contains a User-Defined Function (UDF)
 for MariaDB. The UDF takes a string as input and sends it to a UDP port,
 returning the number of characters send or a (negative) error code.
 
@@ -42,19 +42,19 @@ returning the number of characters send or a (negative) error code.
 
 ### Step 3: Test the UDF
 
-1. **Test the UDF:**
+1. **Start the UDP listener:**
    In a terminal start the udp listener:
    ```sh
-      ./udp_listener 9876 
+   ./udp_listener 9876 
    ```
-   Verify that your UDF is working by calling the function in SQL. Run:
+2. **Call the UDF:**
    ```sql
-   SELECT send_udp_udf('Hello, World!\r\n');
+   SELECT send_udp('Hello, World!\r\n');
    ```
    This should return 15 if the UDF is functioning correctly. The terminal
    should show:
    ```sh
-      Hello, world!
+   Hello, world!
    ```
 
 ### Step 4: Use the UDF
@@ -72,7 +72,7 @@ returning the number of characters send or a (negative) error code.
    DELIMITER //
    CREATE TRIGGER `color_after_insert` AFTER INSERT ON `colors`
    FOR EACH ROW BEGIN
-      set @dummy = send_udp(concat('New color: ', NEW.name));
+      SET @dummy = send_udp(concat('New color: ', NEW.name));
    END
    //
    DELIMITER ;
@@ -83,7 +83,11 @@ returning the number of characters send or a (negative) error code.
    ```
 4. **Fire the trigger:**
    ```sql
-   INSERT INTO `colors` (`name`) values ('red');
+   INSERT INTO `colors` (`name`) VALUES ('red');
+   ```
+   The udp listener should display:
+   ```sh
+   New color: red
    ```
 
 ## License
