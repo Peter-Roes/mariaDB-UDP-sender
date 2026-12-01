@@ -43,14 +43,18 @@ returning the number of characters send or a (negative) error code.
 
 1. **Test the UDF:**
    In a termal start an udp listener, e.g.
+   ```sh
       nc -ulp 9876 
+   ```
    Verify that your UDF is working by calling the function in SQL. Run:
    ```sql
    SELECT send_udp_udf('Hello, World!\r\n');
    ```
    This should return 15 if the UDF is functioning correctly. The termal
    should show:
+   ```sh
       Hello, world!
+   ```
    
    Note that every nc invocation will only receive one connection, and
    therefore one message.
