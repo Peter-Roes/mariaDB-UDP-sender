@@ -10,6 +10,7 @@ returning the number of characters send or a (negative) error code.
 - `send_udp_udf.c`: The C source file for the UDF.
 - `Makefile`: The makefile to compile the UDF into a shared library.
 - `send_udp_udf.sql`: The SQL script to create the UDF in MariaDB.
+- `udp_listener.c`: The C source file for a UDP listener
 
 ## Instructions to Compile and Use the UDF
 
@@ -22,7 +23,7 @@ returning the number of characters send or a (negative) error code.
 ### Step 1: Compile the UDF
 
 1. **Create the Shared Library:**
-   Place `send_udp_udf.c`, `Makefile`, and `send_udp_udf.sql` in the same directory. Run the following command to compile the UDF:
+   Place `send_udp_udf.c`, `udp_listener.c`, `Makefile`, and `send_udp_udf.sql` in the same directory. Run the following command to compile the UDF:
    ```sh
    make
    sudo make install
@@ -36,7 +37,7 @@ returning the number of characters send or a (negative) error code.
 2. **Create the UDF:**
    Execute the following SQL command to create the UDF:
    ```sql
-   CREATE FUNCTION send_udp_udf RETURNS INT SONAME 'send_udp_udf.so';
+   CREATE FUNCTION send_udp RETURNS INT SONAME 'send_udp_udf.so';
    ```
 
 ### Step 3: Test the UDF
@@ -50,7 +51,7 @@ returning the number of characters send or a (negative) error code.
    ```sql
    SELECT send_udp_udf('Hello, World!\r\n');
    ```
-   This should return 15 if the UDF is functioning correctly. The termal
+   This should return 15 if the UDF is functioning correctly. The terminal
    should show:
    ```sh
       Hello, world!
