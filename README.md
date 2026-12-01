@@ -42,9 +42,9 @@ returning the number of characters send or a (negative) error code.
 ### Step 3: Test the UDF
 
 1. **Test the UDF:**
-   In a termal start an udp listener, e.g.
+   In a terminal start the udp listener:
    ```sh
-      nc -ulp 9876 
+      ./udp_listener 9876 
    ```
    Verify that your UDF is working by calling the function in SQL. Run:
    ```sql
@@ -55,9 +55,35 @@ returning the number of characters send or a (negative) error code.
    ```sh
       Hello, world!
    ```
-   
-   Note that every nc invocation will only receive one connection, and
-   therefore one message.
+
+### Step 4: Use the UDF
+
+1. **Create a table:**
+   ```sql
+   CREATE TABLE `colors` (
+  `color_id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(20) NOT NULL,
+  PRIMARY KEY (`color_id`),
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+   ```
+2. **Create a trigger:**
+   ```sql
+   DELIMITER //
+   CREATE TRIGGER `color_after_insert` AFTER INSERT ON `colors`
+   FOR EACH ROW BEGIN
+      set @dummy = send_udp(concat('New color: ', NEW.name));
+   END
+   //
+   DELIMITER ;
+   ```
+3. **Start the UDP listener:**
+   ```sh
+      ./udp_listener 9876 
+   ```
+4. **Fire the trigger:**
+   ```sql
+   INSERT INTO `colors` (`name`) values ('red');
+   ```
 
 ## License
 
